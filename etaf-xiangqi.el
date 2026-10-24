@@ -52,8 +52,9 @@
 ;; Function: etaf-xiangqi-doctor ()
 ;; Return capability facts for playing xiangqi.  The shape matches
 ;; `etaf-install-doctor': the rules engine comes from `etaf-gamekit', which is an
-;; ordinary package dependency, while the OpenSpiel runtime is a local build
-;; that must be detected before a game can start.
+;; ordinary package dependency, while the OpenSpiel runtime must be installed
+;; once before a game can start.  The check follows
+;; `etaf-gamekit-openspiel-python-program', and its remedy installs that runtime.
 ;; Function: etaf-xiangqi-open (&optional seed)
 ;;;###autoload (autoload 'etaf-xiangqi-open "etaf-xiangqi" nil t)
 ;; Open and display an independent match; return its GameKit instance. SEED is
@@ -78,8 +79,9 @@ The shape matches `etaf-install-doctor': :required and :optional lists of
 (LABEL AVAILABLE REMEDY).  Nothing is installed or changed."
   (list :required
         (list (list "OpenSpiel runtime"
-                    (file-directory-p (expand-file-name "~/.cache/emacs-taf/game-engines/openspiel"))
-                    "Build it once with: make -C etaf-gamekit engine-openspiel GAMEKIT_PYTHON=python3"))
+                    (and (stringp etaf-gamekit-openspiel-python-program)
+                         (executable-find etaf-gamekit-openspiel-python-program))
+                    "Install it once with: M-x etaf-gamekit-install-openspiel"))
         :optional nil))
 
 (require 'etaf-ui)
