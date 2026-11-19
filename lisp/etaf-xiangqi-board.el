@@ -9,10 +9,14 @@
 (defun etaf-xiangqi--board-metrics ()
   "Choose fixed cell metrics once for the opening display, never on resize."
   (if (and (display-graphic-p) (image-type-available-p 'svg))
-      (let* ((height (* 3 (frame-char-height)))
-             (columns (max 3 (round (/ (float height) (frame-char-width))))))
+      (let* ((metrics (ignore-errors (etaf-display-metrics)))
+             (cell-width (max 1 (or (plist-get metrics :char-width) (frame-char-width))))
+             (cell-height (max 1 (or (plist-get metrics :line-height)
+                                     (frame-char-height))))
+             (height (* 3 cell-height))
+             (columns (max 3 (round (/ (float height) cell-width)))))
         (list :columns columns :lines 3
-              :width (* columns (frame-char-width)) :height height :graphic t))
+              :width (* columns cell-width) :height height :graphic t))
     '(:columns 4 :lines 1 :width 40 :height 40 :graphic nil)))
 
 (defun etaf-xiangqi--board-parts (palette width height)

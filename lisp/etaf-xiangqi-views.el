@@ -173,7 +173,10 @@
             "保存与读取使用本地文件，不自动覆盖棋局。"
             "走法与胜负由 OpenSpiel Xiangqi 判定，电脑走子由 GameKit 的 OpenSpiel 适配器搜索。")
     :align-items (if (< (or (car (etaf-value viewport)) 0)
-                       (* (frame-char-width) (+ 4 (* 9 (plist-get metrics :columns)))))
+                       (* (or (plist-get (ignore-errors (etaf-display-metrics))
+                                        :char-width)
+                              (frame-char-width))
+                          (+ 4 (* 9 (plist-get metrics :columns)))))
                      'flex-start 'center)
     :background-color (etaf-xiangqi--color :ui-bg) :color (etaf-xiangqi--color :ui-fg)
     :on-dismiss (lambda () (setf (etaf-value selected) nil))
